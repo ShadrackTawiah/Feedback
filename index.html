@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Client Project Brief | MR SKOFILED</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root{
+    --bg:#f8f9fb;
+    --text:#222;
+    --card:#fff;
+    --primary:#0077b6;
+  }
+  body.dark{
+    --bg:#121212;
+    --text:#f1f1f1;
+    --card:#1e1e1e;
+    --primary:#00b4d8;
+  }
+  body{
+    font-family:"Poppins",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    margin:0;
+    transition:background .3s,color .3s;
+  }
+  header{
+    background:var(--primary);
+    color:#fff;
+    text-align:center;
+    padding:25px 10px;
+    position:relative;
+  }
+  header h1{margin:0;font-size:1.8rem}
+  .mode-toggle{
+    position:absolute;top:20px;right:20px;
+    background:transparent;border:none;color:#fff;
+    font-size:1.4rem;cursor:pointer;
+  }
+  form{
+    max-width:760px;margin:30px auto;background:var(--card);
+    padding:25px;border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    transition:background .3s;
+  }
+  label{display:block;margin-top:15px;font-weight:600}
+  input,textarea,select{
+    width:100%;padding:10px;margin-top:6px;
+    border:1px solid #ccc;border-radius:6px;font-size:15px;
+    background:transparent;color:var(--text);
+  }
+  textarea{resize:vertical}
+  input[type=file]{background:transparent}
+  button{
+    background:var(--primary);color:#fff;border:none;
+    padding:12px 20px;border-radius:6px;
+    cursor:pointer;font-weight:bold;margin-top:20px;
+  }
+  button:hover{opacity:.9}
+  .center{text-align:center}
+  footer{text-align:center;margin-top:40px;padding:20px;background:#111;color:#fff}
+  .success-message{display:none;text-align:center;padding:20px;color:var(--primary);font-weight:bold}
+
+  /* ✅ WhatsApp Button */
+  .whatsapp_float{
+    position:fixed;
+    width:55px;
+    height:55px;
+    bottom:25px;
+    right:25px;
+    background:#25D366;
+    color:#fff;
+    border-radius:50%;
+    text-align:center;
+    font-size:30px;
+    box-shadow:2px 2px 5px rgba(0,0,0,0.3);
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:0.3s;
+  }
+  .whatsapp_float:hover{transform:scale(1.1);background:#1ebc5a;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Website Project Brief</h1>
+  <p>Developed by MR SKOFILED</p>
+  <button class="mode-toggle" id="modeBtn" title="Toggle dark mode">
+    <i class="fas fa-moon"></i>
+  </button>
+</header>
+
+<form name="contact" method="POST" data-netlify="true" enctype="multipart/form-data">
+  <input type="hidden" name="form-name" value="contact">
+
+  <div class="success-message" id="successMsg">
+    ✅ Thank you! Your project brief has been submitted successfully.<br>
+    I’ll contact you soon — MR SKOFILED.
+  </div>
+
+  <label>Full Name *</label>
+  <input type="text" name="name" required>
+
+  <label>Company Name</label>
+  <input type="text" name="company">
+
+  <label>Email *</label>
+  <input type="email" name="email" required>
+
+  <label>Phone</label>
+  <input type="text" name="phone">
+
+  <label>Website Purpose *</label>
+  <select name="purpose" required>
+    <option>Business / Brochure</option>
+    <option>Portfolio</option>
+    <option>E-commerce</option>
+    <option>Blog / Magazine</option>
+    <option>Web App / SaaS</option>
+    <option>Other</option>
+  </select>
+
+  <label>Project Goals *</label>
+  <textarea name="goals" rows="3" required placeholder="What should this website achieve?"></textarea>
+
+  <label>Pages Needed *</label>
+  <input type="text" name="pages" placeholder="Home, About, Services, Contact, etc." required>
+
+  <label>Key Features</label>
+  <textarea name="features" rows="3" placeholder="Contact form, shop, blog, booking, login, etc."></textarea>
+
+  <label>Brand Assets</label>
+  <select name="branding">
+    <option>Logo, colors & fonts available</option>
+    <option>Logo only</option>
+    <option>No brand assets yet</option>
+  </select>
+
+  <label>Example Websites</label>
+  <textarea name="examples" rows="3" placeholder="List URLs or describe what you like"></textarea>
+
+  <label>Hosting & Domain</label>
+  <input type="text" name="hosting" placeholder="Do you already have one?">
+
+  <label>Desired Launch Date</label>
+  <input type="date" name="launch">
+
+  <label>Upload Logo / Documents / Photos</label>
+  <input type="file" name="attachments" multiple accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+
+  <label>Additional Notes</label>
+  <textarea name="notes" rows="4"></textarea>
+
+  <div class="center">
+    <button type="submit"><i class="fas fa-paper-plane"></i> Send Brief</button>
+  </div>
+</form>
+
+<!-- ✅ WhatsApp Floating Button -->
+<a href="https://wa.me/233537418840?text=Hello%20MR%20SKOFILED!%20I'm%20interested%20in%20a%20website%20project."
+   class="whatsapp_float" target="_blank" title="Chat on WhatsApp">
+   <i class="fab fa-whatsapp"></i>
+</a>
+
+<footer>
+  <p>© 2025 MR SKOFILED | Website Developer</p>
+</footer>
+
+<script>
+  // ✅ Dark Mode Toggle
+  const btn=document.getElementById("modeBtn");
+  const icon=btn.querySelector("i");
+  const stored=localStorage.getItem("theme");
+  if(stored==="dark"){document.body.classList.add("dark");icon.classList.replace("fa-moon","fa-sun");}
+  btn.onclick=()=>{
+    document.body.classList.toggle("dark");
+    const dark=document.body.classList.contains("dark");
+    icon.classList.replace(dark?"fa-moon":"fa-sun",dark?"fa-sun":"fa-moon");
+    localStorage.setItem("theme",dark?"dark":"light");
+  };
+
+  // ✅ Form confirmation
+  const form=document.querySelector("form");
+  const msg=document.getElementById("successMsg");
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    fetch("/",{method:"POST",body:new FormData(form)})
+      .then(()=>{msg.style.display="block";form.reset();})
+      .catch(err=>alert("Submission failed: "+err));
+  });
+</script>
+</body>
+</html>
